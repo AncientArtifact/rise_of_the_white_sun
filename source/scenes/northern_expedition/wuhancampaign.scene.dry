@@ -51,7 +51,7 @@ Such a metropolis would be powerful to take hold of, and would be a major jumpin
 - @wuchang: Cross the Yangtze and seize Wuchang!
 
 @hengyang
-choose-if: nra_winhengyang = 0;
+choose-if: nra_winhengyang = 0
 
 Hunan Governor Zhao Hengti and his patron Wu Peifu have previously pushed us back on our approach into Hunan. Now it's time to launch the campaign for real this time.
 
@@ -159,10 +159,10 @@ view-if: nra_losehengyang = 1
 Zhao Hengti and Wu Peifu's forces have repelled us again! We have to keep trying!
 
 @changsha
-choose-if: nra_winchangsha = 0;
+choose-if: nra_winchangsha = 0
 
 @yuezhou
-choose-if: nra_winyuezhou = 0;
+choose-if: nra_winyuezhou = 0
 
 @wuchang
-choose-if: nra_winwuchang = 0;
+choose-if: nra_winwuchang = 0
