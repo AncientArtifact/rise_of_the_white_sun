@@ -32,13 +32,13 @@ Q.nra_hengyang_casualties = (Q.nra_hengyang_strength + Q.bei_hengyang_strength)
 Q.bei_hengyang_casualties = (Q.nra_hengyang_strength + Q.bei_hengyang_strength)
     * (Q.nra_power / (Q.nra_power + Q.bei_power)) * 0.1;
 
-if (Q.chiangkaishek_advisor = 1){
+if (Q.chiangkaishek_advisor === 1){
     Q.nra_power += Q.nra_power/10;
 }
-if (Q.heyingqin_advisor = 1){
+if (Q.heyingqin_advisor === 1){
     Q.nra_power += Q.nra_power/10;
 }
-if (Q.lizongren_advisor = 1){
+if (Q.lizongren_advisor === 1){
     Q.nra_hengyang_casualties -= Q.nra_hengyang_casualties/5;
 }
 

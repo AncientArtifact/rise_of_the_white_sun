@@ -17,6 +17,10 @@ Q.nra_winyuezhou = 0;
 Q.nra_loseyuezhou = 0;
 Q.nra_winwuchang = 0;
 Q.nra_losewuchang = 0;
+Q.nra_winhanyang = 0;
+Q.nra_losehanyang = 0;
+Q.nra_winhankou = 0;
+Q.nra_losehankou = 0;
 !}
 
 = Wuhan Campaign
@@ -41,14 +45,20 @@ Yuezhou: [? if nra_winyuezhou = 0 : <span style="color: #d42f2f;">UNCONQUERED</s
 
 **Wuchang**: [? if nra_winwuchang = 0 : <span style="color: #d42f2f;">UNCONQUERED</span> ?][? if nra_winwuchang = 1 : <span style="color: #66BB6A;">CONQUERED</span> ?]
 
-Wu Peifu, the Zhili warlord, protege of Cao Kun, sits at his throne in Wuchang. 
-If we topple him there, we can seize the provinces of Hunan and Hubei and unify the municipalities of Hankou, Wuchang and Hanyang into the city of Wuhan.
+**Hanyang**: [? if nra_winhanyang = 0 : <span style="color: #d42f2f;">UNCONQUERED</span> ?][? if nra_winhanyang = 1 : <span style="color: #66BB6A;">CONQUERED</span> ?]
+
+**Hankou**: [? if nra_winhankou = 0 : <span style="color: #d42f2f;">UNCONQUERED</span> ?][? if nra_winhankou = 1 : <span style="color: #66BB6A;">CONQUERED</span> ?]
+
+Wu Peifu, the Zhili warlord, protege of Cao Kun, sits at his throne in Wuhan. 
+If we topple him there, we can seize the provinces of Hunan and Hubei and the city of Wuhan itself.
 Such a metropolis would be powerful to take hold of, and would be a major jumping-off point for campaigns into Nanjing, Beijing and Sichuan due to it's central position.
 
 - @hengyang: March north into Hengyang.
 - @changsha: March north into Changsha.
 - @yuezhou: March north to Yuezhou.
-- @wuchang: Cross the Yangtze and seize Wuchang!
+- @wuchang: Cross the Yangtze and seize Wuchang.
+- @hanyang: Move forwards into Hanyang.
+- @hankou: Move forwards into Hankou.
 
 @hengyang
 choose-if: nra_winhengyang = 0
@@ -74,13 +84,13 @@ Q.nra_hengyang_casualties = (Q.nra_hengyang_strength + Q.bei_hengyang_strength)
 Q.bei_hengyang_casualties = (Q.nra_hengyang_strength + Q.bei_hengyang_strength)
     * (Q.nra_power / (Q.nra_power + Q.bei_power)) * 0.1;
 
-if (Q.chiangkaishek_advisor = 1){
+if (Q.chiangkaishek_advisor === 1){
     Q.nra_power += Q.nra_power/10;
 }
-if (Q.heyingqin_advisor = 1){
+if (Q.heyingqin_advisor === 1){
     Q.nra_power += Q.nra_power/10;
 }
-if (Q.lizongren_advisor = 1){
+if (Q.lizongren_advisor === 1){
     Q.nra_hengyang_casualties -= Q.nra_hengyang_casualties/5;
 }
 
@@ -195,13 +205,13 @@ Q.nra_changsha_casualties = (Q.nra_changsha_strength + Q.bei_changsha_strength)
 Q.bei_changsha_casualties = (Q.nra_changsha_strength + Q.bei_changsha_strength)
     * (Q.nra_power / (Q.nra_power + Q.bei_power)) * 0.1;
 
-if (Q.chiangkaishek_advisor = 1){
+if (Q.chiangkaishek_advisor === 1){
     Q.nra_power += Q.nra_power/10;
 }
-if (Q.heyingqin_advisor = 1){
+if (Q.heyingqin_advisor === 1){
     Q.nra_power += Q.nra_power/10;
 }
-if (Q.lizongren_advisor = 1){
+if (Q.lizongren_advisor === 1){
     Q.nra_changsha_casualties -= Q.nra_changsha_casualties/5;
 }
 
@@ -290,6 +300,16 @@ We have been pushed out from Changsha. We shall try again next time.
 choose-if: nra_winyuezhou = 0
 new-page: true
 
+Yuezhou is a town in North Hunan bordering the mighty Yangtze River. Seizing it means one step closer to the city of Wuchang, and it's two closer cities Hanyang and Hankou.
+
 @wuchang
 choose-if: nra_winwuchang = 0
+new-page: true
+
+@hanyang
+choose-if: nra_winhanyang = 0
+new-page: true
+
+@hankou
+choose-if: nra_winhankou = 0
 new-page: true
