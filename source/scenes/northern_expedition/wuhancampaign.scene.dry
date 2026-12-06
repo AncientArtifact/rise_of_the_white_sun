@@ -155,7 +155,7 @@ view-if: nra_winhengyang = 1
 
 NRA Forces along with Tang Shengzhi's army has broken through the Zhili defense in Hunan! It's time to move forward!
 
-- @done: Hurrah!
+- @: Hurrah!
 
 @done
 go-to: root
@@ -278,9 +278,6 @@ on-arrival: hunan_faction = "Guomindang"; hunan_governor = "Tang Shengzhi"; huna
 Changsha is ours! Hunan is now under the National Government's control. This will be the first of many under our great conquest!
 
 - @done: Hurrah!
-
-@done
-go-to: main
 
 @losehengyang
 view-if: nra_losehengyang = 1
