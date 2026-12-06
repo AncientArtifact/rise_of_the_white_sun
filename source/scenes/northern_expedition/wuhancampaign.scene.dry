@@ -155,7 +155,7 @@ view-if: nra_winhengyang = 1
 
 NRA Forces along with Tang Shengzhi's army has broken through the Zhili defense in Hunan! It's time to move forward!
 
-- @: Hurrah!
+- @done: Hurrah!
 
 @done
 go-to: root
