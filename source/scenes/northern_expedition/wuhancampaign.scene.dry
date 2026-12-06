@@ -279,8 +279,8 @@ Changsha is ours! Hunan is now under the National Government's control. This wil
 
 - @done: Hurrah!
 
-@losehengyang
-view-if: nra_losehengyang = 1
+@losechangsha
+view-if: nra_losechangsha = 1
 
 We have been pushed out from Changsha. We shall try again next time.
 
