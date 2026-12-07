@@ -6,7 +6,12 @@ max-visits: 1
 priority: 2
 new-page: true
 on-arrival: {!
-window.clearAdvisors();
+for (let advisor of Q.advisors) {
+    if (Q[advisor+'_advisor'] === 1) {
+    Q[advisor+'_advisor'] = 0;
+   }
+ }
+  Q.n_advisors = 0;
 !}
 
 
