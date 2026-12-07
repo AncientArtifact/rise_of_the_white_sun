@@ -178,7 +178,7 @@ Zhao Hengti and Wu Peifu's forces have repelled us again! We have to keep trying
 - @done: Next time?
 
 @changsha
-choose-if: nra_winchangsha = 0
+choose-if: nra_winchangsha = 0 and nra_winhengyang = 1
 new-page: true
 
 = Changsha, Hunan
@@ -193,8 +193,8 @@ The city is being defended by Zhao Hengti and Wu Peifu's men. But our spirits wi
 
 @battlechangsha
 on-arrival: {!
-Q.nra_hengyang_strength = Q.nra_strength;
-Q.bei_hengyang_strength = Q.bei_strength * (0.60);
+Q.nra_changsha_strength = Q.nra_strength;
+Q.bei_changsha_strength = Q.bei_strength * (0.60);
 
 Q.nra_power = Q.nra_changsha_strength * Q.nra_militancy * (1 + Q.nra_experience);
 Q.bei_power = Q.bei_changsha_strength * Q.bei_militancy * (1 + Q.bei_experience);
@@ -297,19 +297,19 @@ We have been pushed out from Changsha. We shall try again next time.
 - @done: Next time!
 
 @yuezhou
-choose-if: nra_winyuezhou = 0
+choose-if: nra_winyuezhou = 0 and nra_winhengyang = 1 and nra_winchangsha = 1
 new-page: true
 
 Yuezhou is a town in North Hunan bordering the mighty Yangtze River. Seizing it means one step closer to the city of Wuchang, and it's two closer cities Hanyang and Hankou.
 
 @wuchang
-choose-if: nra_winwuchang = 0
+choose-if: nra_winwuchang = 0 and nra_winhengyang = 1 and nra_winchangsha = 1 and nra_winyuezhou = 1
 new-page: true
 
 @hanyang
-choose-if: nra_winhanyang = 0
+choose-if: nra_winhanyang = 0 and nra_winhengyang = 1 and nra_winchangsha = 1 and nra_winyuezhou = 1 and nra_winwuchang = 1
 new-page: true
 
 @hankou
-choose-if: nra_winhankou = 0
+choose-if: nra_winhankou = 0 and nra_winhengyang = 1 and nra_winchangsha = 1 and nra_winyuezhou = 1 and nra_winhanyang = 1
 new-page: true
