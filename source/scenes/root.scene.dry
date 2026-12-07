@@ -44,14 +44,11 @@ Q.eastexped_active = 0;
 Q.eastexped_done = 0;
 Q.southexped_active = 0;
 Q.southexped_done = 0;
-Q.nra_winhuizhou = 0;
-Q.nra_losehuizhou = 0;
-Q.nra_winshanwei = 0;
-Q.nra_loseshanwei = 0;
 Q.firsttrialdone = 0;
 Q.secondtrialdone = 0;
 Q.thirdtrialdone = 0;
 Q.fourthtrialdone = 0;
+
 Q.wuhan_nanjing_split = 0;
 Q.cpc_civil_war = 0;
 Q.northern_expedition_begun = 0;
@@ -434,13 +431,13 @@ Q.guangxi_faction = 'Old Guangxi';
 Q.guangxi_order = 0;
 Q.guangdong_governor = 'Sun Yat-sen';
 Q.guangdong_faction = 'Guomindang';
-Q.guangdong_order = 0;
+Q.guangdong_order = 100;
 Q.guangzhou_governor = 'Sun Yat-sen';
 Q.guangzhou_faction = 'Guomindang';
-Q.guangzhou_order = 0;
+Q.guangzhou_order = 100;
 Q.hainan_governor = 'Sun Yat-sen';
 Q.hainan_faction = 'Guomindang';
-Q.hainan_order = 0;
+Q.hainan_order = 100;
 
 // have we reformed these institutions to be more democratic?
 Q.judicial_reform = 0;

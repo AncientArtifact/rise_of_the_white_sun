@@ -62,7 +62,7 @@ go-to: wingxc if guangxi_governor = "Li Zongren"; losegxc if guangxi_governor = 
 @wingxc
 new-page: true
 face-image: img/lizongren2.jpg
-on-arrival: guangxi_faction = "Guomindang"; gxc_relation += 10; nra_strength += gxc_strength;
+on-arrival: guangxi_faction = "Guomindang"; gxc_relation += 10; nra_strength += gxc_strength; guangxi_order = 100;
 
 = The Northern Expedition
 
