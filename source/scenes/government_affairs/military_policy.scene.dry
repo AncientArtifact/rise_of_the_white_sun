@@ -30,7 +30,7 @@ Increasing the strength of the NRA makes us more prepared for the Northern Exped
 choose-if: funds >= 1
 unavailable-subtitle: Not enough funds.
 subtitle: -1 funds
-on-arrival: nra_militancy += 0.1;
+on-arrival: nra_militancy += 0.1; funds -= 1
 
 As we have already funded our government funds towards the National Revolutionary Army, we can invest in building up their militancy.
 
