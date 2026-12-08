@@ -556,6 +556,20 @@ Q.zhejiang_n_governor = Q.zhejiang_governor
 Q.guangzhou_governor = Q.guangdong_governor
 Q.zhejiang_n_order = Q.zhejiang_order
 
+const provinces = ["liaoning", "jilin", "heilongjiang", "rehe", "chahar", "suiyuan", "ningxia", "mongolia", "xinjiang", "gansu", 
+    "qinghai", "shaanxi", "shanxi", "hebei", "henan", "shandong", "hubei", "tibet", "sichuan", "yunnan", "guizhou", "hunan", "guangdong",
+    "hainan", "guangxi", "fujian", "jiangxi", "zhejiang", "zhejiang_n", "anhui", "jiangsu", "shenyang", "beijing", "nanjing", "shanghai",
+    "wuhan", "guangzhou"];
+
+provinces.forEach(provinces => {
+    if (Q[provinces + "_order"] > 100) {
+        Q[provinces + "_order"] = 100;
+    }
+    if (Q[provinces + "_order"] < 0) {
+        Q[provinces + "_order"] = 0;
+    }
+});
+
  Q.has_event = 0;
  // check if there are any cards in #event, and then go to main if not.
  var scene = this.game.scenes['post_event.events_choice'];
