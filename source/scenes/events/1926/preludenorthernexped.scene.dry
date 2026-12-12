@@ -116,7 +116,7 @@ We have defeated Zhao Hengti and Wu Peifu's armies in the first stages of the ba
 - @done: Hurrah!
 
 @done
-go-to: main
+go-to: root
 
 @losehengyang
 view-if: nra_losehengyang = 1
