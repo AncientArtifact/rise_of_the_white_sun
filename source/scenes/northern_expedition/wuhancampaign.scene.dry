@@ -311,5 +311,5 @@ choose-if: nra_winhanyang = 0 and nra_winhengyang = 1 and nra_winchangsha = 1 an
 new-page: true
 
 @hankou
-choose-if: nra_winhankou = 0 and nra_winhengyang = 1 and nra_winchangsha = 1 and nra_winyuezhou = 1 and nra_winhanyang = 1
+choose-if: nra_winhankou = 0 and nra_winhengyang = 1 and nra_winchangsha = 1 and nra_winyuezhou = 1 and nra_winwuchang = 1
 new-page: true
