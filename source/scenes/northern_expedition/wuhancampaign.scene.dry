@@ -216,7 +216,7 @@ on-arrival: {!
 Q.nra_changsha_strength = Q.nra_strength;
 Q.bei_changsha_strength = Q.bei_strength * (0.60);
 
-Q.nra_power = Q.nra_changsha_strength * Q.nra_militancy * (1 + Q.nra_experience);
+Q.nra_power = (Q.nra_changsha_strength * Q.nra_militancy * (1 + Q.nra_experience))*(nra_momentum/10);
 Q.bei_power = Q.bei_changsha_strength * Q.bei_militancy * (1 + Q.bei_experience);
 
 Q.nra_changsha_casualties = (Q.nra_changsha_strength + Q.bei_changsha_strength)
@@ -331,7 +331,7 @@ on-arrival: {!
 Q.nra_yuezhou_strength = Q.nra_strength;
 Q.bei_yuezhou_strength = Q.bei_strength;
 
-Q.nra_power = Q.nra_yuezhou_strength * Q.nra_militancy * (1 + Q.nra_experience);
+Q.nra_power = (Q.nra_yuezhou_strength * Q.nra_militancy * (1 + Q.nra_experience))*(nra_momentum/10);
 Q.bei_power = Q.bei_yuezhou_strength * Q.bei_militancy * (1 + Q.bei_experience);
 
 Q.nra_yuezhou_casualties = (Q.nra_yuezhou_strength + Q.bei_yuezhou_strength)
