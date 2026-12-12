@@ -423,9 +423,6 @@ The National Revolutionary Army has taken Yuezhou. We have reached the Yangtze r
 
 - @done: Hurrah!
 
-@done
-go-to: root
-
 @loseyuezhou
 view-if: nra_loseyuezhou = 1
 
