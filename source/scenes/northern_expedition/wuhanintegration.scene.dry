@@ -1,0 +1,9 @@
+title: Province Integration
+new-page: true
+is-card: true
+card-image: img/portraits/WuPeifu.jpg
+view-if: hengyang_done = 1 and wu_defeated = 0 and wuhan_integration_timer = 0
+tags: northern_expedition
+on-arrival:{!
+Q.wuhan_integration_timer += 6
+!}
