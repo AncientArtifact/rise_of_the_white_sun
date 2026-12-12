@@ -11,16 +11,36 @@ Q.week_actions += 1;
 Q.wuhan_timer += 1;
 Q.bei_casualties = 0;
 Q.nra_casualties = 0;
-Q.nra_winchangsha = 0;
-Q.nra_losechangsha = 0;
-Q.nra_winyuezhou = 0;
-Q.nra_loseyuezhou = 0;
-Q.nra_winwuchang = 0;
-Q.nra_losewuchang = 0;
-Q.nra_winhanyang = 0;
-Q.nra_losehanyang = 0;
-Q.nra_winhankou = 0;
-Q.nra_losehankou = 0;
+if (Q.nra_winchangsha === undefined) {
+    Q.nra_winchangsha = 0;
+}
+if (Q.nra_losechangsha === undefined) {
+    Q.nra_losechangsha = 0;
+}
+if (Q.nra_winyuezhou === undefined) {
+    Q.nra_winyuezhou = 0;
+}
+if (Q.nra_loseyuezhou === undefined) {
+    Q.nra_loseyuezhou = 0;
+}
+if (Q.nra_winwuchang === undefined) {
+    Q.nra_winwuchang = 0;
+}
+if (Q.nra_losewuchang === undefined) {
+    Q.nra_losewuchang = 0;
+}
+if (Q.nra_winhanyang === undefined) {
+    Q.nra_winhanyang = 0;
+}
+if (Q.nra_losehanyang === undefined) {
+    Q.nra_losehanyang = 0;
+}
+if (Q.nra_winhankou === undefined) {
+    Q.nra_winhankou = 0;
+}
+if (Q.nra_losehankou === undefined) {
+    Q.nra_losehankou = 0;
+}
 !}
 
 = Wuhan Campaign
