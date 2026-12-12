@@ -320,7 +320,118 @@ We have been pushed out from Changsha. We shall try again next time.
 choose-if: nra_winyuezhou = 0 and nra_winhengyang = 1 and nra_winchangsha = 1
 new-page: true
 
+= Yuezhou, Hunan
+
 Yuezhou is a town in North Hunan bordering the mighty Yangtze River. Seizing it means one step closer to the city of Wuchang, and it's two closer cities Hanyang and Hankou.
+
+- @battleyuezhou: Sanmin Zhuyi Wansui!
+
+@battleyuezhou
+on-arrival: {!
+Q.nra_yuezhou_strength = Q.nra_strength;
+Q.bei_yuezhou_strength = Q.bei_strength;
+
+Q.nra_power = Q.nra_yuezhou_strength * Q.nra_militancy * (1 + Q.nra_experience);
+Q.bei_power = Q.bei_yuezhou_strength * Q.bei_militancy * (1 + Q.bei_experience);
+
+Q.nra_yuezhou_casualties = (Q.nra_yuezhou_strength + Q.bei_yuezhou_strength)
+    * (Q.bei_power / (Q.nra_power + Q.bei_power)) * 0.1;
+
+Q.bei_yuezhou_casualties = (Q.nra_yuezhou_strength + Q.bei_yuezhou_strength)
+    * (Q.nra_power / (Q.nra_power + Q.bei_power)) * 0.1;
+
+if (Q.chiangkaishek_advisor === 1){
+    Q.nra_power += Q.nra_power/10;
+}
+if (Q.heyingqin_advisor === 1){
+    Q.nra_power += Q.nra_power/10;
+}
+if (Q.lizongren_advisor === 1){
+    Q.nra_yuezhou_casualties -= Q.nra_yuezhou_casualties/5;
+}
+
+Q.nra_vstrength = Math.round(Q.nra_yuezhou_strength*1000);
+Q.bei_vstrength = Math.round(Q.bei_yuezhou_strength*1000);
+
+Q.nra_strength -= Q.nra_yuezhou_casualties;
+Q.bei_strength -= Q.bei_yuezhou_casualties;
+
+Q.nra_vcasualties = Math.round(Q.nra_yuezhou_casualties*1000);
+Q.bei_vcasualties = Math.round(Q.bei_yuezhou_casualties*1000);
+
+if (Q.nra_power > Q.bei_power) {
+    Q.nra_experience += 0.1;
+    Q.nra_winyuezhou = 1;
+    Q.nra_momentum += 5;
+    Q.nra_legitimacy += 5;
+} else {
+    Q.bei_experience += 0.1;
+    Q.nra_loseyuezhou = 1;
+    Q.nra_momentum -= 5;
+    Q.nra_legitimacy -= 5;
+}
+!}
+go-to: yuezhoubattlescreen
+
+@yuezhoubattlescreen
+
+<div>
+  <div id="battle_screen">
+    <div style="text-align: center; border-bottom: 1px solid #999; padding-bottom: 10px; margin-bottom: 15px;">
+      <span style="font-size: 24px;">Battle of Yuezhou</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; text-align: center; margin: 20px 30px;">
+      <div style="width: 40%;">
+        <div style="color: #10186e;">National Revolutionary Army</div>
+        <div style="margin-top: 10px;">
+          <strong>Troops</strong><br>
+          [+ nra_vstrength +]
+        </div>
+        <div style="margin-top: 8px;">
+          <strong>Casualties</strong><br>
+          [+ nra_vcasualties +]
+        </div>
+      </div>
+      <div style="width: 20%; font-size: 20px;">VS</div>
+      <div style="width: 40%;">
+        <div style="color: #aba133;">Zhili Army</div>
+        <div style="margin-top: 10px;">
+          <strong>Troops</strong><br>
+          [+ bei_vstrength +]
+        </div>
+        <div style="margin-top: 8px;">
+          <strong>Casualties</strong><br>
+          [+ bei_vcasualties +]
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; border-top: 1px solid #999; padding-top: 15px; margin-top: 20px;">
+      <div style="font-size: 14px;">OUTCOME</div>
+      [? if nra_winyuezhou = 1 : <div style="font-size: 20px; color: #66BB6A; margin-top: 5px;">National Revolutionary Army Victory</div> ?]
+      [? if nra_loseyuezhou = 1 : <div style="font-size: 20px; color: #d42f2f; margin-top: 5px;">Zhili Army Victory</div> ?]
+    </div>
+  </div>
+</div>
+
+- @winyuezhou: Continue...
+- @loseyuezhou: Continue...
+
+@winyuezhou
+view-if: nra_winyuezhou = 1
+
+The National Revolutionary Army has taken Yuezhou. We have reached the Yangtze river, and it's time to prepare to cross it.
+
+- @done: Hurrah!
+
+@done
+go-to: root
+
+@loseyuezhou
+view-if: nra_loseyuezhou = 1
+
+Wu Peifu has managed to rally his armies to defend Yuezhou from our advance. This is a setback, but we may return with a vengeance!
+
+- @done: Next time!
 
 @wuchang
 choose-if: nra_winwuchang = 0 and nra_winhengyang = 1 and nra_winchangsha = 1 and nra_winyuezhou = 1
